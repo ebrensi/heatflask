@@ -56,5 +56,8 @@
     "development": {
       "disableSharedBundles": true
     }
+  },
+  "allowScripts": {
+    "msgpackr-extract@3.0.7": true
   }
 }

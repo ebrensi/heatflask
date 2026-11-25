@@ -51,11 +51,6 @@
             ipython
           ]);
 
-        # MongoDB is the only datastore. Postgres and Redis are gone:
-        # Postgres survives only as a one-shot user import (Users.migrate(),
-        # which talks to the remote legacy database, not a local one), and
-        # Redis was a read cache in front of Mongo.
-        #
         # mongodb-ce is MongoDB's own 8.x build; nixpkgs' `mongodb` is 7.0.
         # Production runs 8.0 on Atlas, and 8 rejects options 7 let through:
         # collMod's index.background passed here and took production down.
@@ -212,6 +207,7 @@
         lockScript = pkgs.writeShellScriptBin "heatflask-lock" ''
           set -e
           ${pkgs.uv}/bin/uv pip compile backend/pyproject.toml \
+            --upgrade \
             --universal \
             --generate-hashes \
             --python-version 3.14 \
