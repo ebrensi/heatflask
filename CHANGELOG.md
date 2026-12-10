@@ -8,6 +8,12 @@ everything since the one before it.
 
 ## Unreleased
 
+## [1.8.3] — 2026-12-09
+
+### The app
+- Deleting your Heatflask account and joining again right away no longer risks losing the new account. Deleting revokes Heatflask's access on Strava, and Strava's notice of that revoke could arrive after you had joined again and delete the new account too.
+- Heatflask keeps about seven weeks of Strava's activity notifications instead of a day and a half, so problems can be traced further back.
+
 ## [1.8.2] — 2026-11-19
 
 ### The app
@@ -191,6 +197,7 @@ At the tag, the app was Flask with gevent and flask-sockets, Leaflet with the
 canvas dot layer, and PostgreSQL, Redis and MongoDB behind it. Work on a
 Parcel build for the frontend had started that March on a separate branch.
 
+[1.8.3]: https://github.com/ebrensi/heatflask/compare/v1.8.2...v1.8.3
 [1.8.2]: https://github.com/ebrensi/heatflask/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/ebrensi/heatflask/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/ebrensi/heatflask/compare/v1.7.5...v1.8.0
