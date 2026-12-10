@@ -1,6 +1,7 @@
 # Heatflask -- Copyright (C) 2016-2026 Efrem Rensi
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # This file is part of Heatflask. See /LICENSE for terms.
+import pymongo.errors
 from pymongo import AsyncMongoClient
 from pymongo.asynchronous.collection import AsyncCollection
 import logging
@@ -135,7 +136,24 @@ async def update_collection_cap(name: str, new_size: int):
     options = await collection.options()
     current_size = options["size"]
 
-    if current_size != new_size:
+    if new_size < current_size:
+        # Never shrink: production and staging share this database, and each
+        # app sets the cap at startup, so an app with a smaller cap would
+        # discard the history the larger one was configured to keep.
+        log.info("%s cap left at %s (wanted %s)", name, current_size, new_size)
+        return collection
+
+    if new_size > current_size:
+        # MongoDB 6.0+ resizes a capped collection in place, keeping its
+        # documents and accepting inserts throughout
+        try:
+            await db.mongodb.command("collMod", name, cappedSize=new_size)
+        except pymongo.errors.OperationFailure as e:
+            log.warning("collMod could not resize %s (%r); copying instead", name, e)
+        else:
+            log.info("%s size updated from %s to %s", name, current_size, new_size)
+            return collection
+
         all_docs = await collection.find().to_list(length=100000)
         temp_collection_name = uuid.uuid4().hex
         await db.mongodb.drop_collection(temp_collection_name)

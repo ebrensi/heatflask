@@ -5,7 +5,7 @@
 
 import pytest
 
-from heatflask import Index, Links, Streams, Updates, Users
+from heatflask import History, Index, Links, Streams, Updates, Users
 
 from conftest import make_user
 
@@ -101,6 +101,64 @@ async def test_athlete_updates_are_only_recorded(world):
         update("update", object_type="athlete", authorized="false")
     )
     assert calls == [("record", "update")]
+
+
+@pytest.fixture
+def deauth(world, monkeypatch):
+    """A registered athlete 42 who last logged in at LOGIN; records deletions"""
+    calls, _ = world
+    users = {42: {"_id": 42, "@": {}, Users.U.LAST_LOGIN: LOGIN}}
+    history = []
+
+    async def get_user(uid):
+        return users.get(uid)
+
+    async def delete_entries(**user):
+        calls.append(("index.delete", user["_id"]))
+
+    async def delete_links(uid):
+        calls.append(("links.delete_user", uid))
+
+    async def delete_user(uid, deauthenticate=True):
+        calls.append(("users.delete", uid, deauthenticate))
+
+    monkeypatch.setattr(Users, "get", get_user)
+    monkeypatch.setattr(Users, "delete", delete_user)
+    monkeypatch.setattr(Index, "delete_user_entries", delete_entries)
+    monkeypatch.setattr(Links, "delete_user_links", delete_links)
+    monkeypatch.setattr(
+        History, "record_soon", lambda kind, msg, **kw: history.append(msg)
+    )
+    return calls, history
+
+
+LOGIN = 1_796_796_909.4
+
+
+def deauthorization(event_time):
+    d = update("update", object_type="athlete", authorized="false")
+    return {**d, "object_id": 42, "owner_id": 42, "event_time": event_time}
+
+
+async def test_revoking_on_strava_deletes_the_user(deauth):
+    calls, history = deauth
+    await Updates.handle_update_callback(deauthorization(int(LOGIN) + 60))
+    assert ("users.delete", 42, False) in calls
+    assert history == []
+
+
+async def test_a_revoke_in_the_login_second_still_deletes_the_user(deauth):
+    calls, _ = deauth
+    await Updates.handle_update_callback(deauthorization(int(LOGIN)))
+    assert ("users.delete", 42, False) in calls
+
+
+async def test_a_deauthorization_from_before_the_last_login_is_ignored(deauth):
+    # our own revoke of their old account, arriving after they joined again
+    calls, history = deauth
+    await Updates.handle_update_callback(deauthorization(int(LOGIN) - 30))
+    assert calls == [("record", "update")]
+    assert history == ["ignored stale deauthorization of user 42"]
 
 
 async def test_recording_does_not_change_the_update(world):

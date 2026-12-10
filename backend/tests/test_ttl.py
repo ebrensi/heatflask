@@ -68,3 +68,25 @@ async def test_skip_ttl_still_gives_a_collection_without_one_a_ttl(
     await mongodb.create_collection("old")  # predates its TTL
     await DataAPIs.init_collection("old", ttl=10 * DAY)
     assert await ttl_of(mongodb, "old") == 10 * DAY
+
+
+MiB = 1024 * 1024
+
+
+async def cap_of(db, name):
+    return (await db[name].options())["size"]
+
+
+async def test_a_larger_cap_grows_the_collection_and_keeps_its_documents(mongodb):
+    col = await DataAPIs.init_collection("capped", capped_size=1 * MiB)
+    await col.insert_many([{"n": i} for i in range(100)])
+    await DataAPIs.init_collection("capped", capped_size=32 * MiB)
+    assert await cap_of(mongodb, "capped") == 32 * MiB
+    assert await mongodb["capped"].count_documents({}) == 100
+
+
+async def test_a_smaller_cap_never_shrinks_the_collection(mongodb):
+    # production and staging share a database; the smaller cap must not win
+    await DataAPIs.init_collection("capped", capped_size=32 * MiB)
+    await DataAPIs.init_collection("capped", capped_size=1 * MiB)
+    assert await cap_of(mongodb, "capped") == 32 * MiB

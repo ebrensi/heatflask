@@ -15,14 +15,18 @@ from . import Users
 from . import Index
 from . import Streams
 from . import Links
+from . import History
 
 log = getLogger(__name__)
 log.propagate = True
 
 COLLECTION_NAME = "updates_v0"
 
-# Maximum size of updates history (for capped MongoDB collection)
-MAX_UPDATES_BYTES = 1 * 1024 * 1024
+# Maximum size of updates history (for capped MongoDB collection). A delivery
+# is about 260 bytes and Strava sends about 2,700 a day, so 1 MiB held a day
+# and a half -- too little to look back at a webhook from a reported problem.
+# 32 MiB holds about seven weeks, past the 30 days history_v0 keeps.
+MAX_UPDATES_BYTES = 32 * 1024 * 1024
 
 myBox = types.SimpleNamespace(collection=None)
 
@@ -90,6 +94,21 @@ async def subscription_id(recheck: bool = False) -> int | None:
     return box.id
 
 
+def revoked_before_login(update: Strava.WebhookUpdate, user: dict) -> bool:
+    """
+    Whether this deauthorization happened before the user's latest login.
+
+    event_time is whole seconds, so a revoke in the same second as the login
+    counts as after it: the athlete really did revoke the token, and keeping a
+    dead one would be the worse mistake.
+    """
+    event_time = update.get("event_time")
+    last_login = user.get(Users.U.LAST_LOGIN)
+    if not isinstance(event_time, (int, float)) or not last_login:
+        return False
+    return event_time < int(last_login)
+
+
 async def handle_update_callback(update: Strava.WebhookUpdate) -> None:
     """
     Act on one webhook delivery from Strava.
@@ -127,7 +146,19 @@ async def handle_update_callback(update: Strava.WebhookUpdate) -> None:
         # The athlete revoked Heatflask in their Strava settings. Our token is
         # dead, so there is nothing to deauthorize; just forget them.
         uid = update["object_id"]
-        if await Users.get(uid):
+        user = await Users.get(uid)
+        if user and revoked_before_login(update, user):
+            # Revoking from our side (deleting the account, or triage) makes
+            # Strava send this too, and the athlete may have logged in again
+            # before it arrived. Their new token is good; deleting them would
+            # throw away the account they just made.
+            log.info("ignoring deauthorization of %s from before their login", uid)
+            History.record_soon(
+                History.Kind.ACCOUNT,
+                f"ignored stale deauthorization of user {uid}",
+                user=uid,
+            )
+        elif user:
             await Index.delete_user_entries(**{Users.U.ID: uid})
             await Links.delete_user_links(uid)
             await Users.delete(uid, deauthenticate=False)
