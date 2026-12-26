@@ -47,8 +47,6 @@ import { initImportProgress } from "./ImportProgress"
 import { initUpdateCheck } from "./UpdateCheck"
 import * as StreamCache from "./StreamCache"
 
-const map = MapAPI.CreateMap()
-
 // The query/render pipeline lives in Render.ts, so the query tab can drive it
 export { renderFromQuery }
 
@@ -59,6 +57,10 @@ export async function start() {
   initTextScale()
   setGlobalParams({ max: CAPTURE_DURATION_MAX })
   applyTranslations(document)
+
+  /* In here rather than at module level: it throws in a browser without
+   * WebGL 2, and only from here does that reach main-page.ts's handler. */
+  const map = MapAPI.CreateMap()
 
   if (!!FLASHES && FLASHES.length) {
     // escaped: a flash can quote a URL parameter or an athlete's name

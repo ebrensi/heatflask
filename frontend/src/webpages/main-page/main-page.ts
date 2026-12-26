@@ -18,6 +18,7 @@ console.time("client_setup")
 
 import { APP_VERSION } from "~/src/js/Env"
 import { start } from "~/src/js/UI"
+import { showStartupError } from "~/src/js/StartupError"
 
 /* The byline sits at the right edge of the artwork below, however long the
  * version in front of it turns out to be. */
@@ -43,4 +44,7 @@ ${versionLine}
     console.timeEnd("client_setup")
     console.log("appState: ", appState)
   })
-  .catch((e) => console.error(e))
+  .catch((e) => {
+    console.error(e)
+    showStartupError(e)
+  })
