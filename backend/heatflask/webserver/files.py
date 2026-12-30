@@ -29,9 +29,6 @@ def init_app(app: Sanic):
     # ex.  /logo.png  ->  we serve FRONTEND_DIST_DIR/logo.png
     app.static("", FRONTEND_DIST_DIR, name="dist")
 
-    app.static("docs/b", f"{FRONTEND_DIST_DIR}/docs/backend", name="bdocs")
-    app.static("docs/f", f"{FRONTEND_DIST_DIR}/docs/frontend", name="fdocs")
-
     # Not in development: `parcel watch` keeps a bundle's name across rebuilds
     # (the hash is of its identity there, not its content), so a browser told
     # to keep one would go on running the build before last.

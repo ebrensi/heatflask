@@ -11,7 +11,6 @@ docs
 
 frontend/dist
 frontend/.parcel-cache
-frontend/dev-docs
 
 backend/.venv
 backend/.env

@@ -61,7 +61,7 @@ and its formatter is a drop-in for Black, so nothing about the house style chang
 it replaced them. Configuration lives in [`backend/pyproject.toml`](/backend/pyproject.toml),
 alongside the pytest and mypy settings.
 
-Ruff, pytest, mypy and pdoc are provided by the Nix dev shell rather than by a
+Ruff, pytest and mypy are provided by the Nix dev shell rather than by a
 `requirements-dev.txt`, which no longer exists.
 
 Run the backend tests with `heatflask-test` inside `nix develop`.

@@ -47,7 +47,6 @@
             pytest
             pytest-asyncio
             mypy
-            pdoc
             ipython
           ]);
 
@@ -85,7 +84,7 @@
           # .gitignore excludes
           if [ ! -d "backend/.venv/heatflask" ]; then
             echo "Creating Python virtual environment..."
-            # --system-site-packages so that pytest, mypy and pdoc, which the
+            # --system-site-packages so that pytest and mypy, which the
             # dev shell provides, can see the dependencies pip installs here.
             python -m venv --system-site-packages backend/.venv/heatflask
             source backend/.venv/heatflask/bin/activate

@@ -84,15 +84,5 @@
   "exclude": [
     "src/dist/*",
     "src/parcel-namer-flat"
-  ],
-  "typedocOptions": {
-      "includeVersion": true,
-      "readme": "none",
-      "entryPoints": [
-          "src/js/"
-      ],
-      "entryPointStrategy": "expand",
-      "out": "dist/docs/frontend/"
-  }
-
+  ]
 }

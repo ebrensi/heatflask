@@ -315,17 +315,3 @@ async def delete(request: Request, target_user):
     await Users.delete(uid, deauthenticate=True)
     request.ctx.flash(f"Successfully deleted user {uid}")
     return Response.redirect(request.app.url_for("auth.logout"))
-
-
-@bp.get("/docs/backend")
-async def serve_backend_docs(request):
-    return Response.redirect(
-        request.app.url_for("static", name="bdocs", filename="index.html")
-    )
-
-
-@bp.get("/docs/frontend")
-async def serve_frontend_docs(request):
-    return Response.redirect(
-        request.app.url_for("static", name="fdocs", filename="index.html")
-    )

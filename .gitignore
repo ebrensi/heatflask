@@ -112,9 +112,6 @@ frontend/.parcel-cache
 # heatflask-start-services. Purely local runtime state.
 .data/
 
-# For Development
-frontend/dev-docs.md
-
 # Local credentials: Strava client secret and friends. backend/.env.example is
 # the committed template; the filled-in copy must never be committed.
 # backend/activate is what the old non-Nix setup called it.

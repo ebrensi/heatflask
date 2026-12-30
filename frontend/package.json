@@ -16,9 +16,8 @@
     "watch": "npm run parcel-watch",
     "typecheck": "tsc --noEmit",
     "i18n:check": "node tools/check-i18n.mjs",
-    "clean": "rm -rf dist/* .parcel-cache/* dev-docs/*; cp src/dist/* dist/",
-    "format": "prettier --write src/",
-    "doc": "pdoc -o ./dist/docs/backend/ ../backend/heatflask & typedoc"
+    "clean": "rm -rf dist/* .parcel-cache/*; cp src/dist/* dist/",
+    "format": "prettier --write src/"
   },
   "workspaces": [
     "src/*"
@@ -46,7 +45,6 @@
     "parcel": "^2.16.4",
     "prettier": "^3.9.9",
     "process": "^0.11.10",
-    "typedoc": "^0.28.20",
     "typescript": "~6.0"
   },
   "prettier": {
