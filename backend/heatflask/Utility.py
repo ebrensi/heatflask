@@ -1,7 +1,6 @@
 # Heatflask -- Copyright (C) 2016-2026 Efrem Rensi
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # This file is part of Heatflask. See /LICENSE for terms.
-from dateutil.parser import parse
 import aiohttp
 
 from datetime import UTC, datetime
@@ -41,14 +40,12 @@ def to_datetime(obj: DatetimeObj) -> datetime | None:
     if isinstance(obj, datetime):
         return obj
     elif isinstance(obj, int):
-        # naive UTC, like the parse() branch below
+        # naive UTC, like the string branch below
         return datetime.fromtimestamp(obj, UTC).replace(tzinfo=None)
     try:
-        dt = parse(obj, ignoretz=True)
+        return datetime.fromisoformat(obj).replace(tzinfo=None)
     except ValueError:
         return None
-    else:
-        return dt
 
 
 EPOCH = datetime(1970, 1, 1)
