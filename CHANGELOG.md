@@ -8,6 +8,12 @@ everything since the one before it.
 
 ## Unreleased
 
+## [1.9.1] — 2026-12-30
+
+### Under the hood
+- MapLibre 6.23.1, with fixes to how 3D terrain and the globe are drawn, and PyMongo 4.20.3, with security fixes.
+- Dates are parsed by Python itself, so `python-dateutil` is no longer a dependency.
+
 ## [1.9.0] — 2026-12-30
 
 ### The app
@@ -204,6 +210,7 @@ At the tag, the app was Flask with gevent and flask-sockets, Leaflet with the
 canvas dot layer, and PostgreSQL, Redis and MongoDB behind it. Work on a
 Parcel build for the frontend had started that March on a separate branch.
 
+[1.9.1]: https://github.com/ebrensi/heatflask/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/ebrensi/heatflask/compare/v1.8.0...v1.9.0
 [1.8.3]: https://github.com/ebrensi/heatflask/compare/v1.8.2...v1.8.3
 [1.8.2]: https://github.com/ebrensi/heatflask/compare/v1.8.1...v1.8.2
