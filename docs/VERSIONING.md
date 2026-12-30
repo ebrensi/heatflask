@@ -46,7 +46,7 @@ warns and falls back to the default rather than failing.
 
 ## How we got here
 
-`v1.0.0` was tagged at `b47af4d8`. Since then the URL surface has grown seven
+`v1.0.0` was tagged at `b47af4d8`. Since then the URL surface has grown nine
 times and never broken:
 
 - `1.1.0` — `5df44f4f`, the MapLibre/WebGL rewrite: adds `pitch`, `bearing` and
@@ -72,6 +72,10 @@ times and never broken:
 - `1.8.0` — `28f7f4f8`, short activity links: adds `/a/<activity id>`, which
   redirects to the athlete's map of that one activity. It is a new address
   beside the others, and changes nothing an existing link asks for.
+- `1.9.0` — `3226fb6c`, the region filter: adds `bbox`, limiting the activities
+  to those that enter an area of the map, given as
+  `south_west_north_east` in degrees. A link without it shows activities from
+  everywhere, as every link did before.
 
 Everything else in those commits — the WebGL dot layer, i18n, shared maps, the
 history log, the stream encoding — is invisible to a saved link, so it is patch

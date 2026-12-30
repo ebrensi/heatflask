@@ -8,6 +8,13 @@ everything since the one before it.
 
 ## Unreleased
 
+## [1.9.0] — 2026-12-30
+
+### The app
+- A **region filter** in the query tab: check "Only activities in this map area" and the next query keeps only activities whose route enters the area the map was showing when you checked the box. One that loops around the area without entering it is left out. The box unchecks itself once the activities are drawn, and the message line says which area they are from. Links carry it as `bbox=` (south, west, north, east).
+- The first time an athlete's map is filtered by region, their activity index is rebuilt once, at one Strava request per 200 activities.
+- When the map can't start, the page says why instead of staying blank. The usual cause is a browser without WebGL 2, which can happen to Chrome after its graphics process crashes a few times; restarting the browser fixes that.
+
 ## [1.8.3] — 2026-12-09
 
 ### The app
@@ -197,6 +204,7 @@ At the tag, the app was Flask with gevent and flask-sockets, Leaflet with the
 canvas dot layer, and PostgreSQL, Redis and MongoDB behind it. Work on a
 Parcel build for the frontend had started that March on a separate branch.
 
+[1.9.0]: https://github.com/ebrensi/heatflask/compare/v1.8.0...v1.9.0
 [1.8.3]: https://github.com/ebrensi/heatflask/compare/v1.8.2...v1.8.3
 [1.8.2]: https://github.com/ebrensi/heatflask/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/ebrensi/heatflask/compare/v1.8.0...v1.8.1
