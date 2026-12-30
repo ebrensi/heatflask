@@ -124,8 +124,10 @@ says exactly what they were running.
    it; nothing reads it, but a stale number there is a lie).
 3. Add the release to the list above if it moved the URL surface, with the commit
    that did it.
-4. Move what has gathered under **Unreleased** in [`CHANGELOG.md`](../CHANGELOG.md)
-   into a section for the new version, with its date and a compare link.
+4. In [`CHANGELOG.md`](../CHANGELOG.md), rename the **Unreleased** section to the
+   new version, with its date and a compare link. Don't leave an empty
+   **Unreleased** heading behind: add one back at the top only when there is a
+   change to list under it.
 5. Commit, then tag: `git tag -a v1.4.0 -m "…"` and `git push --tags`.
 6. Pushing `main` deploys production; check the console banner on the deployed
    site to confirm the version it reports.

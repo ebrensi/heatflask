@@ -6,8 +6,6 @@ so a minor or patch release never breaks a saved link. Versions between the
 sections below were tagged without release notes; each section covers
 everything since the one before it.
 
-## Unreleased
-
 ## [1.9.1] — 2026-12-30
 
 ### Under the hood
