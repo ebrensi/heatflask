@@ -13,6 +13,8 @@ everything since the one before it.
 ### Under the hood
 - MapLibre 6.23.1, with fixes to how 3D terrain and the globe are drawn, and PyMongo 4.20.3, with security fixes.
 - Dates are parsed by Python itself, so `python-dateutil` is no longer a dependency.
+- The admin page of recent Strava notifications (`/updates/subscription/events`) no longer fails when there are any to show.
+- Activity start times are stored correctly by a server whose clock is not set to UTC. Production was not affected.
 
 ## [1.9.0] — 2026-12-30
 

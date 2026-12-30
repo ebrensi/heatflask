@@ -35,26 +35,25 @@ DatetimeObj = int | str | datetime
 
 
 def to_datetime(obj: DatetimeObj) -> datetime | None:
+    """
+    A timezone-aware datetime from epoch seconds, an ISO 8601 string or a
+    datetime. One that names no timezone is UTC, never the machine's own.
+    """
     if not obj:
         return None
-    if isinstance(obj, datetime):
-        return obj
-    elif isinstance(obj, int):
-        # naive UTC, like the string branch below
-        return datetime.fromtimestamp(obj, UTC).replace(tzinfo=None)
-    try:
-        return datetime.fromisoformat(obj).replace(tzinfo=None)
-    except ValueError:
-        return None
+    if isinstance(obj, int):
+        return datetime.fromtimestamp(obj, UTC)
+    if isinstance(obj, str):
+        try:
+            obj = datetime.fromisoformat(obj)
+        except ValueError:
+            return None
+    return obj if obj.tzinfo else obj.replace(tzinfo=UTC)
 
 
-EPOCH = datetime(1970, 1, 1)
-
-
-def to_epoch(dtObj: DatetimeObj):
-    dt = to_datetime(dtObj)
-    if dt:
-        return int((dt - EPOCH).total_seconds())
+def to_epoch(obj: DatetimeObj) -> int | None:
+    dt = to_datetime(obj)
+    return int(dt.timestamp()) if dt else None
 
 
 def chunks(iterable: Iterable, size=10) -> Iterator:

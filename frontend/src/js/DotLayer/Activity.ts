@@ -115,7 +115,7 @@ export class Activity {
     this.name = a[A.NAME]
     this.ts = a[A.UTC_START_TIME]
     /* ts and offset are epoch *seconds* (the backend stores
-     * int(to_datetime(start_date).timestamp())), but Date() takes
+     * to_epoch(start_date)), but Date() takes
      * milliseconds -- without the factor every activity dated to
      * 21 January 1970. */
     this.tsLocal = new Date((this.ts + offset) * 1000)

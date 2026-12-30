@@ -420,3 +420,37 @@ async def test_the_global_map_keeps_everyone_it_matched(touched):
     coll, flags, fresh = touched
     await Index.query(activity_ids=[1, 3], exclude_ids=["3"])
     assert await fresh() == {1, 2, 3}
+
+
+async def test_the_events_page_lists_deliveries(monkeypatch, sanic_server):
+    """Mongo returns timezone-aware times, which the page once choked on"""
+    import datetime
+    import time
+
+    import aiohttp
+    from sanic import Sanic
+
+    from heatflask import Users
+    from heatflask.webserver import sessions
+    from heatflask.webserver.bp import updates
+
+    admin = Users.ADMIN[0]
+
+    async def recent(n):
+        ts = datetime.datetime(2026, 9, 1, 12, tzinfo=datetime.timezone.utc)
+        yield {"_id": "x", "object_id": 5, "ts": ts}
+
+    async def get_user(uid):
+        return {"_id": admin}
+
+    monkeypatch.setattr(Updates, "recent", recent)
+    monkeypatch.setattr(Users, "get", get_user)
+    app = Sanic(f"events_test_{time.monotonic_ns()}")
+    app.blueprint(updates.bp)
+    url = f"{await sanic_server(app)}/updates/subscription/events"
+
+    cookies = {sessions.COOKIE_NAME: sessions.sign({"user": admin})}
+    async with aiohttp.ClientSession(cookies=cookies) as session:
+        async with session.get(url) as r:
+            assert r.status == 200
+            assert await r.json() == [{"_id": "x", "object_id": 5, "ts": 1788264000}]

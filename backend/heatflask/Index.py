@@ -217,7 +217,7 @@ def mongo_doc(
     if not (update or (start_date and map and map.get("summary_polyline"))):
         return
 
-    utc_start_time = int(Utility.to_datetime(start_date).timestamp())
+    utc_start_time = Utility.to_epoch(start_date)
     return Utility.cleandict(
         {
             F.ACTIVITY_ID: int(_id or id),
