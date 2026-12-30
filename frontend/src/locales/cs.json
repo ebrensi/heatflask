@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "Načítání sportů…",
   "tab.query.sportsFailed": "Sporty na této mapě se nepodařilo načíst",
   "tab.query.noSports": "Zatím žádné aktivity",
+  "tab.query.inRegion": "Jen aktivity v této oblasti mapy",
   "tab.activities.title": "Zobrazené aktivity",
   "tab.activities.clearSelection": "Zrušit výběr",
   "tab.activities.renderSelected": "Zobrazit vybrané",

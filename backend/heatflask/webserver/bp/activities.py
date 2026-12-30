@@ -305,10 +305,12 @@ async def run_query(request: SessionRequest, summary: QuerySummary):
         # If there are no index entries for this user and they aren't
         # currently being imported, start importing them now. So too for an
         # index made before we stored sport_type, once, so the sport filter
-        # works on it.
-        needs_import = not await Index.has_user_entries(
-            **target_user
-        ) or await Index.has_legacy_entries(**target_user)
+        # works on it. The region filter needs the route, likewise.
+        needs_import = (
+            not await Index.has_user_entries(**target_user)
+            or await Index.has_legacy_entries(**target_user)
+            or (query.get("overlaps") and await Index.lacks_routes(**target_user))
+        )
         if needs_import and not await Index.check_import_progress(target_user_id):
             request.app.add_task(Index.import_user_entries(**target_user))
             # We do this to make sure asyncio starts doing the import task

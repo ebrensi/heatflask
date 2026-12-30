@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "Sporten laden…",
   "tab.query.sportsFailed": "De sporten van deze kaart konden niet worden geladen",
   "tab.query.noSports": "Nog geen activiteiten",
+  "tab.query.inRegion": "Alleen activiteiten in dit kaartgebied",
   "tab.activities.title": "Weergegeven activiteiten",
   "tab.activities.clearSelection": "Selectie wissen",
   "tab.activities.renderSelected": "Selectie weergeven",

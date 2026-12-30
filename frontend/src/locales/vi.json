@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "Đang tải các môn thể thao…",
   "tab.query.sportsFailed": "Không tải được các môn thể thao của bản đồ này",
   "tab.query.noSports": "Chưa có hoạt động nào",
+  "tab.query.inRegion": "Chỉ các hoạt động trong khu vực bản đồ này",
   "tab.activities.title": "Hoạt động đang hiển thị",
   "tab.activities.clearSelection": "Bỏ chọn",
   "tab.activities.renderSelected": "Hiển thị mục đã chọn",

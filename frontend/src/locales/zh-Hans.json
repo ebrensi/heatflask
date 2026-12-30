@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "正在加载运动…",
   "tab.query.sportsFailed": "无法加载此地图的运动",
   "tab.query.noSports": "还没有活动",
+  "tab.query.inRegion": "仅限此地图区域内的活动",
   "tab.activities.title": "已显示的活动",
   "tab.activities.clearSelection": "清除选择",
   "tab.activities.renderSelected": "显示所选",

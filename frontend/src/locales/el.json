@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "Φόρτωση αθλημάτων…",
   "tab.query.sportsFailed": "Δεν ήταν δυνατή η φόρτωση των αθλημάτων αυτού του χάρτη",
   "tab.query.noSports": "Δεν υπάρχουν ακόμη δραστηριότητες",
+  "tab.query.inRegion": "Μόνο δραστηριότητες σε αυτή την περιοχή του χάρτη",
   "tab.activities.title": "Εμφανιζόμενες δραστηριότητες",
   "tab.activities.clearSelection": "Απαλοιφή επιλογής",
   "tab.activities.renderSelected": "Εμφάνιση επιλεγμένων",

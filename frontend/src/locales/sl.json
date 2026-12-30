@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "Nalaganje športov…",
   "tab.query.sportsFailed": "Športov na tem zemljevidu ni bilo mogoče naložiti",
   "tab.query.noSports": "Še ni dejavnosti",
+  "tab.query.inRegion": "Samo dejavnosti na tem območju zemljevida",
   "tab.activities.title": "Prikazane dejavnosti",
   "tab.activities.clearSelection": "Počisti izbor",
   "tab.activities.renderSelected": "Prikaži izbrane",

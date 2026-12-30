@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "Загрузка видов спорта…",
   "tab.query.sportsFailed": "Не удалось загрузить виды спорта этой карты",
   "tab.query.noSports": "Пока нет тренировок",
+  "tab.query.inRegion": "Только активности в этой области карты",
   "tab.activities.title": "Показанные активности",
   "tab.activities.clearSelection": "Снять выделение",
   "tab.activities.renderSelected": "Показать выбранное",

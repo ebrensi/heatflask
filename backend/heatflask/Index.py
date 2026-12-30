@@ -75,25 +75,81 @@ def polyline_bounds(poly: str) -> LLBounds | None:
     }
 
 
-def overlaps(b1: LLBounds, b2: LLBounds) -> bool:
-    b1_left, b1_bottom = b1["SW"]
-    b1_right, b1_top = b1["NE"]
-    b2_left, b2_bottom = b2["SW"]
-    b2_right, b2_top = b2["NE"]
-    return (
-        (b1_left < b2_right)
-        and (b1_right > b2_left)
-        and (b1_top > b2_bottom)
-        and (b1_bottom < b2_top)
-    )
+# One box of a region, as (south, west, north, east)
+Box = tuple[float, float, float, float]
+
+
+def region_boxes(region: LLBounds) -> list[Box]:
     """
-    {
-        f"{F.LATLNG_BOUNDS}.NE.0": {"$gt": b1_left},
-        f"{F.LATLNG_BOUNDS}.SW.0": {"$lt": b1_right},
-        f"{F.LATLNG_BOUNDS}.SW.1": {"$lt": b1_top},
-        f"{F.LATLNG_BOUNDS}.NE.1": {"$gt": b1_bottom}
+    A map region as boxes that do not cross the 180 degree meridian. A region
+    that does cross it has its west edge east of its east edge, and is two.
+    """
+    south, west = (float(x) for x in region["SW"])
+    north, east = (float(x) for x in region["NE"])
+    if west <= east:
+        return [(south, west, north, east)]
+    return [(south, west, north, 180.0), (south, -180.0, north, east)]
+
+
+def bounds_filter(boxes: list[Box]) -> dict:
+    """Match activities whose bounding box overlaps any of these"""
+    B = ActivitySummaryFields.LATLNG_BOUNDS
+    return {
+        "$or": [
+            {
+                f"{B}.NE.0": {"$gte": south},
+                f"{B}.SW.0": {"$lte": north},
+                f"{B}.NE.1": {"$gte": west},
+                f"{B}.SW.1": {"$lte": east},
+            }
+            for south, west, north, east in boxes
+        ]
     }
+
+
+def route_enters(poly: str, boxes: list[Box]) -> bool:
     """
+    True if a route passes through any of these boxes. Its segments are what
+    is tested, not its points: a summary polyline is simplified, so it can
+    cross a whole box without having a point in it.
+    """
+    start = np.array(polyline.decode(poly))
+    # each point to the next; the last one is a segment of no length
+    step = np.diff(start, axis=0, append=start[-1:])
+    # a jump across the 180 degree meridian is not a trip around the world
+    step[np.abs(step[:, 1]) > 180] = 0
+
+    still = step == 0
+    divisor = np.where(still, 1, step)
+    for south, west, north, east in boxes:
+        lo, hi = np.array([south, west]), np.array([north, east])
+        # When each segment is between the box's edges, on each axis, as a
+        # fraction of its length. One not moving on an axis is always or never.
+        t1, t2 = (lo - start) / divisor, (hi - start) / divisor
+        never = still & ((start < lo) | (start > hi))
+        enter = np.where(still, -np.inf, np.minimum(t1, t2))
+        leave = np.where(still, np.inf, np.maximum(t1, t2))
+        enter[never] = np.inf
+        # inside is when it is between them on both axes at once
+        if np.any(np.maximum(enter.max(axis=1), 0) <= np.minimum(leave.min(axis=1), 1)):
+            return True
+    return False
+
+
+def in_region(doc: dict, boxes: list[Box]) -> bool:
+    """
+    Whether an entry whose bounding box overlaps the region goes there itself,
+    rather than, say, looping around it. An entry made before we stored the
+    route has only its bounding box to go by, so it counts.
+    """
+    poly = doc.get(ActivitySummaryFields.ROUTE)
+    if not poly:
+        return True
+    (s, w), (n, e) = (doc[ActivitySummaryFields.LATLNG_BOUNDS][c] for c in ("SW", "NE"))
+    for south, west, north, east in boxes:
+        if south <= s and n <= north and west <= w and e <= east:
+            return True  # all of it is inside: no need to decode
+    return route_enters(poly, boxes)
 
 
 class ActivitySummaryFields:
@@ -108,6 +164,9 @@ class ActivitySummaryFields:
     TIME_SECONDS = "T"
     MOVING_SECONDS = "M"
     LATLNG_BOUNDS = "B"
+    # Strava's summary polyline, for the region filter. Never sent to the
+    # browser. Entries made before 2026-12-30 have none; see lacks_routes.
+    ROUTE = "r"
     FLAG_COMMUTE = "c"
     FLAG_PRIVATE = "p"
     ACTIVITY_NAME = "N"
@@ -180,6 +239,7 @@ def mongo_doc(
             F.FLAG_COMMUTE: commute,
             F.FLAG_PRIVATE: private,
             F.LATLNG_BOUNDS: polyline_bounds(map["summary_polyline"]),
+            F.ROUTE: map["summary_polyline"],
             F.TIMESTAMP: ts or datetime.datetime.now(datetime.timezone.utc),
         }
     )
@@ -684,6 +744,21 @@ async def has_legacy_entries(**user) -> bool:
     )
 
 
+async def lacks_routes(**user) -> bool:
+    """
+    True if some of this user's index was made before we stored the route.
+    Such an index is rebuilt whole, as in has_legacy_entries, but only once
+    somebody filters it by region: nothing else needs the route.
+    """
+    index = await get_collection()
+    return not not (
+        await index.find_one(
+            {F.USER_ID: int(user[U.ID]), F.ROUTE: {"$exists": False}},
+            projection={F.ACTIVITY_ID: True},
+        )
+    )
+
+
 def sport_type_filter(sport_types: list[str], exclude=False) -> dict:
     """
     Match these sport types, or with `exclude`, every other one.
@@ -821,13 +896,17 @@ async def query(
     `privacy` is a filter from visible_to(), ANDed with everything else. The
     route sets it for every query that is not an admin's; nothing a client
     sends can remove it.
+
+    `overlaps` is a region of the map, {"SW": (lat, lng), "NE": (lat, lng)}:
+    only activities whose route enters it. `limit` counts those.
     """
     mongo_query: dict = {"$and": [privacy]} if privacy else {}
 
+    # The route is for filtering only, and is most of the size of an entry.
     # F.TIMESTAMP is ours, not the activity's, and these docs are msgpacked
     # straight onto the wire -- where a datetime raises TypeError and takes
     # the whole response with it. It never leaves the server.
-    projection = {F.TIMESTAMP: False}
+    projection = {F.TIMESTAMP: False, F.ROUTE: False}
 
     limit = int(limit) if limit else 0
 
@@ -869,19 +948,11 @@ async def query(
     if commute is not None:
         mongo_query[F.FLAG_COMMUTE] = commute
 
-    if overlaps is not None:
-        # Find all activities whose bounding box overlaps
-        # a box implied by bounds
-        bounds_left, bounds_bottom = overlaps["SW"]
-        bounds_right, bounds_top = overlaps["NE"]
-        mongo_query.update(
-            {
-                f"{F.LATLNG_BOUNDS}.NE.0": {"$gt": bounds_left},
-                f"{F.LATLNG_BOUNDS}.SW.0": {"$lt": bounds_right},
-                f"{F.LATLNG_BOUNDS}.SW.1": {"$lt": bounds_top},
-                f"{F.LATLNG_BOUNDS}.NE.1": {"$gt": bounds_bottom},
-            }
-        )
+    boxes = region_boxes(overlaps) if overlaps else None
+    if boxes:
+        # Overlapping bounding boxes: all that Mongo can tell. Whether the
+        # route itself goes there is checked below, by in_region.
+        mongo_query.setdefault("$and", []).append(bounds_filter(boxes))
 
     to_delete = None
     # athletes whose entries matched, for note_access
@@ -891,24 +962,36 @@ async def query(
 
     result = {}
 
-    if exclude_ids:
+    if exclude_ids or boxes:
         t0 = time.perf_counter()
+        fields = {F.ACTIVITY_ID: True, F.USER_ID: True}
+        if boxes:
+            fields.update({F.LATLNG_BOUNDS: True, F.ROUTE: True})
         cursor = index.find(
             filter=mongo_query,
-            projection={F.ACTIVITY_ID: True, F.USER_ID: True},
+            projection=fields,
             sort=SORT_SPECS,
-            limit=limit,
+            # with a region, Mongo's matches are only candidates
+            limit=0 if boxes else limit,
         )
 
         # These are the ids of activities that matched the mongo_query
-        matched = await cursor.to_list(length=None)
+        matched = []
+        async with cursor:
+            async for doc in cursor:
+                if boxes and not in_region(doc, boxes):
+                    continue
+                matched.append(doc)
+                if limit and len(matched) == limit:
+                    break
         mongo_query_ids = set(doc[F.ACTIVITY_ID] for doc in matched)
         accessed = set(doc[F.USER_ID] for doc in matched)
-        excl = set(int(aid) for aid in exclude_ids)
+        excl = set(int(aid) for aid in exclude_ids or [])
         to_fetch = list(mongo_query_ids - excl)
-        to_delete = list(excl - mongo_query_ids)
 
-        result["delete"] = to_delete
+        if exclude_ids:
+            to_delete = list(excl - mongo_query_ids)
+            result["delete"] = to_delete
         mongo_query = {F.ACTIVITY_ID: {"$in": to_fetch}}
 
         elapsed = (time.perf_counter() - t0) * 1000

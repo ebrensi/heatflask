@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "Chargement des sports…",
   "tab.query.sportsFailed": "Impossible de charger les sports de cette carte",
   "tab.query.noSports": "Aucune activité pour l'instant",
+  "tab.query.inRegion": "Seulement les activités dans cette zone de la carte",
   "tab.activities.title": "Activités affichées",
   "tab.activities.clearSelection": "Effacer la sélection",
   "tab.activities.renderSelected": "Afficher la sélection",

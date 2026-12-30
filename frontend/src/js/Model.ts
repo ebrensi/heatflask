@@ -35,6 +35,7 @@ export type QueryParameters = {
   quantity?: number // number of days or activities
   sport?: string // Strava sport_types, comma separated: only these
   nosport?: string // ...or every sport but these. Neither means all.
+  bbox?: string // only activities that enter this region; see Region.ts
 }
 export const DefaultQuery: QueryParameters = {
   type: "activities",
@@ -115,6 +116,7 @@ export type URLParameters = {
   userid?: string
   sport?: string
   nosport?: string
+  bbox?: string
   // Visual parameters
   // Map
   zoom?: string

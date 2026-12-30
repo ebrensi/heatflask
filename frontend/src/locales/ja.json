@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "スポーツを読み込み中…",
   "tab.query.sportsFailed": "このマップのスポーツを読み込めませんでした",
   "tab.query.noSports": "まだアクティビティがありません",
+  "tab.query.inRegion": "この地図範囲内のアクティビティのみ",
   "tab.activities.title": "表示中のアクティビティ",
   "tab.activities.clearSelection": "選択を解除",
   "tab.activities.renderSelected": "選択を表示",

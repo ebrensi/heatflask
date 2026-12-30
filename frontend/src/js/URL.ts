@@ -9,6 +9,7 @@
 import Geohash from "latlon-geohash"
 import { nextTask } from "./appUtil"
 import { STYLE_PARAMS, hasSavedStyle } from "./MapDefaults"
+import { parseRegion } from "./Region"
 import type { Live } from "./DataBinding"
 
 import {
@@ -35,6 +36,7 @@ const urlArgNames: Record<URLParameter, string[]> = {
   userid: ["user", "userid"],
   sport: ["sport", "sports", "st"],
   nosport: ["nosport"],
+  bbox: ["bbox"],
 
   // Visual parameters
   //  Map
@@ -89,6 +91,7 @@ function QVtoURL({ query, visual }: QVParams): URLParameters {
     userid: str(query.userid),
     sport: query.sport || undefined,
     nosport: query.nosport || undefined,
+    bbox: query.bbox || undefined,
     // Visual parameters
     autozoom: boolString(visual.autozoom),
     tau: str(visual.tau),
@@ -188,6 +191,10 @@ export function parseURL(urlString: string) {
    * a link carrying both means the inclusive one. */
   if (urlParams.sport) qparams.sport = urlParams.sport
   else if (urlParams.nosport) qparams.nosport = urlParams.nosport
+
+  // So does the region; a malformed one is dropped
+  if (parseRegion(urlParams.bbox))
+    qparams.bbox = urlParams.bbox.replace(/,/g, "_")
 
   console.log(`qparams`, qparams)
   /*
@@ -349,6 +356,7 @@ const URL_QUERY: (keyof QueryParameters)[] = [
   "userid",
   "sport",
   "nosport",
+  "bbox",
 ]
 
 /**

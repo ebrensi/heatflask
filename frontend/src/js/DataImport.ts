@@ -13,9 +13,11 @@ import { rld_decode } from "./StreamDecode"
 import { getLocale } from "./i18n"
 import type { QueryParameters } from "./Model"
 import type { ActivityType } from "./Strava"
+import { parseRegion } from "./Region"
 const BACKEND_QUERY_URL = "/query"
 
-interface BBounds {
+/** Corners as [lat, lng] */
+export interface BBounds {
   SW: [number, number]
   NE: [number, number]
 }
@@ -56,6 +58,7 @@ export type ActivityQuery = {
    */
   browser_hits?: number
   visibility?: "everyone" | "followers_only" | "only_me"
+  /** Only activities whose route enters this region */
   overlaps?: BBounds
 }
 
@@ -146,6 +149,7 @@ export function qToQ(
   if (query.sport) bq.sport_type = query.sport.split(",").filter(Boolean)
   else if (query.nosport)
     bq.exclude_sport_type = query.nosport.split(",").filter(Boolean)
+  bq.overlaps = parseRegion(query.bbox)
 
   switch (query.type) {
     case "activities":

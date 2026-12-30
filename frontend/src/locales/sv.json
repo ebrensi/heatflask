@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "Läser in sporter…",
   "tab.query.sportsFailed": "Det gick inte att läsa in sporterna på den här kartan",
   "tab.query.noSports": "Inga aktiviteter än",
+  "tab.query.inRegion": "Endast aktiviteter i det här kartområdet",
   "tab.activities.title": "Visade aktiviteter",
   "tab.activities.clearSelection": "Rensa urval",
   "tab.activities.renderSelected": "Visa valda",

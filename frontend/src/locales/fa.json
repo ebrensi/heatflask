@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "در حال بارگیری ورزش‌ها…",
   "tab.query.sportsFailed": "بارگیری ورزش‌های این نقشه ممکن نشد",
   "tab.query.noSports": "هنوز فعالیتی نیست",
+  "tab.query.inRegion": "فقط فعالیت‌های این محدوده از نقشه",
   "tab.activities.title": "فعالیت‌های نمایش‌داده‌شده",
   "tab.activities.clearSelection": "پاک کردن انتخاب",
   "tab.activities.renderSelected": "نمایش انتخاب‌شده‌ها",

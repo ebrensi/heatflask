@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "క్రీడలు లోడ్ అవుతున్నాయి…",
   "tab.query.sportsFailed": "ఈ మ్యాప్ క్రీడలను లోడ్ చేయలేకపోయాం",
   "tab.query.noSports": "ఇంకా కార్యకలాపాలు లేవు",
+  "tab.query.inRegion": "మ్యాప్‌లోని ఈ ప్రాంతంలోని కార్యకలాపాలు మాత్రమే",
   "tab.activities.title": "చూపిన కార్యకలాపాలు",
   "tab.activities.clearSelection": "ఎంపికను తొలగించు",
   "tab.activities.renderSelected": "ఎంచుకున్నవి చూపించు",

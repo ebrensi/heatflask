@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "正在載入運動…",
   "tab.query.sportsFailed": "無法載入此地圖的運動",
   "tab.query.noSports": "尚無活動",
+  "tab.query.inRegion": "僅限此地圖區域內的活動",
   "tab.activities.title": "已顯示的活動",
   "tab.activities.clearSelection": "清除選取",
   "tab.activities.renderSelected": "顯示所選",

@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "ስፖርትታት ይጽዓን ኣሎ…",
   "tab.query.sportsFailed": "ስፖርትታት እዚ ካርታ ክጽዓን ኣይከኣለን",
   "tab.query.noSports": "ክሳብ ሕጂ ንጥፈት የለን",
+  "tab.query.inRegion": "ኣብዚ ከባቢ ካርታ ዘለዉ ንጥፈታት ጥራይ",
   "tab.activities.title": "ዝረኣዩ ንጥፈታት",
   "tab.activities.clearSelection": "ምርጫ ኣጽሪ",
   "tab.activities.renderSelected": "ዝተመርጹ ኣርኢ",

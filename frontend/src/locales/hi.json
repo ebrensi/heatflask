@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "खेल लोड हो रहे हैं…",
   "tab.query.sportsFailed": "इस नक्शे के खेल लोड नहीं हो सके",
   "tab.query.noSports": "अभी कोई गतिविधि नहीं",
+  "tab.query.inRegion": "सिर्फ़ नक्शे के इस इलाके की गतिविधियाँ",
   "tab.activities.title": "दिखाई गई गतिविधियाँ",
   "tab.activities.clearSelection": "चयन हटाएँ",
   "tab.activities.renderSelected": "चुनी हुई दिखाएँ",

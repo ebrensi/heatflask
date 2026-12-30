@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "جارٍ تحميل الرياضات…",
   "tab.query.sportsFailed": "تعذّر تحميل رياضات هذه الخريطة",
   "tab.query.noSports": "لا توجد أنشطة بعد",
+  "tab.query.inRegion": "الأنشطة ضمن هذه المنطقة من الخريطة فقط",
   "tab.activities.title": "الأنشطة المعروضة",
   "tab.activities.clearSelection": "مسح التحديد",
   "tab.activities.renderSelected": "عرض المحدد",

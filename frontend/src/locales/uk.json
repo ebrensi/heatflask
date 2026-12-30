@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "Завантаження видів спорту…",
   "tab.query.sportsFailed": "Не вдалося завантажити види спорту цієї мапи",
   "tab.query.noSports": "Ще немає активностей",
+  "tab.query.inRegion": "Лише активності в цій області карти",
   "tab.activities.title": "Показані активності",
   "tab.activities.clearSelection": "Скасувати вибір",
   "tab.activities.renderSelected": "Показати вибрані",

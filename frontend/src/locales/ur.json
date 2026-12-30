@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "کھیل لوڈ ہو رہے ہیں…",
   "tab.query.sportsFailed": "اس نقشے کے کھیل لوڈ نہیں ہو سکے",
   "tab.query.noSports": "ابھی کوئی سرگرمی نہیں",
+  "tab.query.inRegion": "صرف نقشے کے اس علاقے کی سرگرمیاں",
   "tab.activities.title": "دکھائی گئی سرگرمیاں",
   "tab.activities.clearSelection": "انتخاب ہٹائیں",
   "tab.activities.renderSelected": "منتخب دکھائیں",

@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "Sportágak betöltése…",
   "tab.query.sportsFailed": "Nem sikerült betölteni a térkép sportágait",
   "tab.query.noSports": "Még nincs tevékenység",
+  "tab.query.inRegion": "Csak a térkép ezen területén lévő tevékenységek",
   "tab.activities.title": "Megjelenített tevékenységek",
   "tab.activities.clearSelection": "Kijelölés törlése",
   "tab.activities.renderSelected": "Kijelöltek megjelenítése",

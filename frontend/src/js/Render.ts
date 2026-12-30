@@ -22,13 +22,14 @@ import {
   ACTIVITY_FIELDNAMES as F,
 } from "./DataImport"
 import { nextTask } from "./appUtil"
+import { inRegion, regionOf } from "./Region"
 import { CURRENT_USER, URLS } from "./Env"
 import { t } from "./i18n"
 
 import { LngLatBounds } from "maplibre-gl"
 import type { Map as MLMap } from "maplibre-gl"
 import type { State } from "./Model"
-import type { ActivityId, ImportedActivity } from "./DataImport"
+import type { ActivityId, ActivityQuery, ImportedActivity } from "./DataImport"
 
 let _map: MLMap
 let _state: State
@@ -55,6 +56,11 @@ export function initRender(map: MLMap, appState: State): void {
 /** Stop the render in progress, keeping whatever it has received so far. */
 export function abortRender(): void {
   current?.abort(STOPPED)
+}
+
+/** The area the map is showing, for a query to be limited to */
+export function currentRegion(): string {
+  return regionOf(_map.getBounds())
 }
 
 /** Write to every .info-message element the sidebar puts in the DOM */
@@ -178,6 +184,7 @@ async function fillStreamsFromCache(
       activity_ids: misses,
       /* The ids are explicit, so none of the other narrowing applies */
       limit: undefined as number,
+      overlaps: undefined as ActivityQuery["overlaps"],
       /* How many tracks this render drew without asking for them. The server
        * cannot see it any other way: it only hears about the misses, so its
        * own "cached" count is Mongo alone and its history said nothing about
@@ -418,6 +425,9 @@ async function render(
   signal: AbortSignal,
 ): Promise<number> {
   message("importing…")
+  /* Said with the result, since the filter belongs to this one query: the
+   * map can be moved anywhere afterwards. */
+  const where = inRegion(_state.query.bbox)
   ImportProgress.start()
 
   const draw = new Progressive(signal)
@@ -502,7 +512,7 @@ async function render(
 
   const count = draw.count
   const stopped = signal.aborted ? "stopped; " : ""
-  const summary = `${stopped}${count} activities${error ? ` (${error})` : ""}`
+  const summary = `${stopped}${count} activities${where}${error ? ` (${error})` : ""}`
 
   if (!count && empty && !error) {
     /* A new account with nothing on Strava yet: an empty map with "no
@@ -515,14 +525,14 @@ async function render(
   }
 
   if (!count) {
-    ImportProgress.finish(error || `${stopped}no activities`, !!error)
-    message(`${stopped}no activities`)
+    ImportProgress.finish(error || `${stopped}no activities${where}`, !!error)
+    message(`${stopped}no activities${where}`)
     console.warn("query returned no activities")
     return 0
   }
 
   ImportProgress.finish(summary, !!error)
-  message(`${count} activities`)
+  message(`${count} activities${where}`)
   return count
 }
 

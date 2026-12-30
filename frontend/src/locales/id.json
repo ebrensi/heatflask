@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "Memuat olahraga…",
   "tab.query.sportsFailed": "Tidak dapat memuat olahraga di peta ini",
   "tab.query.noSports": "Belum ada aktivitas",
+  "tab.query.inRegion": "Hanya aktivitas di area peta ini",
   "tab.activities.title": "Aktivitas yang Ditampilkan",
   "tab.activities.clearSelection": "Hapus Pilihan",
   "tab.activities.renderSelected": "Tampilkan yang dipilih",

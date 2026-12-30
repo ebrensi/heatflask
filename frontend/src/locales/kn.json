@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "ಕ್ರೀಡೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…",
   "tab.query.sportsFailed": "ಈ ನಕ್ಷೆಯ ಕ್ರೀಡೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ",
   "tab.query.noSports": "ಇನ್ನೂ ಯಾವುದೇ ಚಟುವಟಿಕೆಗಳಿಲ್ಲ",
+  "tab.query.inRegion": "ನಕ್ಷೆಯ ಈ ಪ್ರದೇಶದ ಚಟುವಟಿಕೆಗಳು ಮಾತ್ರ",
   "tab.activities.title": "ತೋರಿಸಿದ ಚಟುವಟಿಕೆಗಳು",
   "tab.activities.clearSelection": "ಆಯ್ಕೆ ತೆರವುಗೊಳಿಸಿ",
   "tab.activities.renderSelected": "ಆಯ್ದವನ್ನು ತೋರಿಸಿ",

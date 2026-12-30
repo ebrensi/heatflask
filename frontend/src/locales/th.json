@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "กำลังโหลดกีฬา…",
   "tab.query.sportsFailed": "โหลดกีฬาของแผนที่นี้ไม่ได้",
   "tab.query.noSports": "ยังไม่มีกิจกรรม",
+  "tab.query.inRegion": "เฉพาะกิจกรรมในพื้นที่แผนที่นี้",
   "tab.activities.title": "กิจกรรมที่แสดงอยู่",
   "tab.activities.clearSelection": "ล้างการเลือก",
   "tab.activities.renderSelected": "แสดงที่เลือก",

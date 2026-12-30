@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "விளையாட்டுகள் ஏற்றப்படுகின்றன…",
   "tab.query.sportsFailed": "இந்த வரைபடத்தின் விளையாட்டுகளை ஏற்ற முடியவில்லை",
   "tab.query.noSports": "இன்னும் செயல்பாடுகள் இல்லை",
+  "tab.query.inRegion": "இந்த வரைபடப் பகுதியில் உள்ள செயல்பாடுகள் மட்டும்",
   "tab.activities.title": "காட்டப்படும் செயல்பாடுகள்",
   "tab.activities.clearSelection": "தேர்வை அழி",
   "tab.activities.renderSelected": "தேர்ந்தவற்றைக் காட்டு",

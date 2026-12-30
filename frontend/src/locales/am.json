@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "ስፖርቶችን በመጫን ላይ…",
   "tab.query.sportsFailed": "የዚህን ካርታ ስፖርቶች መጫን አልተቻለም",
   "tab.query.noSports": "እስካሁን ምንም እንቅስቃሴ የለም",
+  "tab.query.inRegion": "በዚህ የካርታ አካባቢ ያሉ እንቅስቃሴዎች ብቻ",
   "tab.activities.title": "የሚታዩ እንቅስቃሴዎች",
   "tab.activities.clearSelection": "ምርጫን አጽዳ",
   "tab.activities.renderSelected": "የተመረጡትን አሳይ",

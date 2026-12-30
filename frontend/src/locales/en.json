@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "Loading sports…",
   "tab.query.sportsFailed": "Couldn't load the sports on this map",
   "tab.query.noSports": "No activities yet",
+  "tab.query.inRegion": "Only activities in this map area",
   "tab.activities.title": "Rendered Activities",
   "tab.activities.clearSelection": "Clear Selection",
   "tab.activities.renderSelected": "Render selected",

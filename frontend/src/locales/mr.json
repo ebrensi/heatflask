@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "खेळ लोड होत आहेत…",
   "tab.query.sportsFailed": "या नकाशाचे खेळ लोड करता आले नाहीत",
   "tab.query.noSports": "अद्याप कोणतीही क्रिया नाही",
+  "tab.query.inRegion": "फक्त नकाशाच्या या भागातील उपक्रम",
   "tab.activities.title": "दाखवलेले उपक्रम",
   "tab.activities.clearSelection": "निवड काढा",
   "tab.activities.renderSelected": "निवडलेले दाखवा",

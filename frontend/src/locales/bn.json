@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "খেলা লোড হচ্ছে…",
   "tab.query.sportsFailed": "এই মানচিত্রের খেলা লোড করা যায়নি",
   "tab.query.noSports": "এখনও কোনো কার্যকলাপ নেই",
+  "tab.query.inRegion": "শুধু মানচিত্রের এই এলাকার কার্যকলাপ",
   "tab.activities.title": "প্রদর্শিত কার্যকলাপ",
   "tab.activities.clearSelection": "নির্বাচন মুছুন",
   "tab.activities.renderSelected": "নির্বাচিতগুলো দেখান",

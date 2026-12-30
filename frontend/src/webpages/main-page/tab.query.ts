@@ -7,7 +7,7 @@ import { icon } from "~/src/js/Icons"
 import { State } from "~/src/js/Model"
 import type { QueryParameters } from "~/src/js/Model"
 import type { AthleteId } from "~/src/js/DataImport"
-import { renderFromQuery } from "~/src/js/Render"
+import { currentRegion, renderFromQuery } from "~/src/js/Render"
 import { CURRENT_USER, STRAVA_USER_URL, URLS } from "~/src/js/Env"
 import { t, getLocale } from "~/src/js/i18n"
 import { sportName, sport_icon } from "~/src/js/Strava"
@@ -203,6 +203,21 @@ async function fillSportList(userid?: AthleteId): Promise<void> {
   status.textContent = listed.length ? "" : t("tab.query.noSports")
 }
 
+/* --- the region filter ---------------------------------------------------- */
+
+/** The map area as it was when the box was checked; undefined while it isn't */
+let region: string | undefined
+
+/**
+ * The region goes with one query. Once that is on the map the box is
+ * unchecked, so it never looks as if the filter follows the map around; the
+ * message line and the URL say what area the activities are from.
+ */
+function clearRegion(): void {
+  region = undefined
+  el("in-region").checked = false
+}
+
 /**
  * The form is a draft: nothing in it reaches the model until the query runs,
  * so the URL -- which follows the model -- always describes the query that
@@ -224,7 +239,14 @@ function runQuery({ query }: State): void {
   const sports = [...named].sort().join(",") || undefined
   query.sport = sportMode === "only" ? sports : undefined
   query.nosport = sportMode === "except" ? sports : undefined
-  renderFromQuery().catch((e) => console.error("query failed:", e))
+  query.bbox = region
+  const used = region
+  renderFromQuery()
+    .then(() => {
+      // unless the box was checked again for another area in the meantime
+      if (region === used) clearRegion()
+    })
+    .catch((e) => console.error("query failed:", e))
 }
 
 /**
@@ -279,6 +301,14 @@ export function SETUP(appState: State) {
     sportMode = "only"
     named.clear()
     syncBoxes()
+  })
+
+  /* --- the region filter ------------------------------------------------ */
+
+  const inRegion = el("in-region")
+  inRegion.checked = false // a browser may restore it on reload
+  inRegion.addEventListener("change", () => {
+    region = inRegion.checked ? currentRegion() : undefined
   })
 
   /* --- running it -------------------------------------------------------- */

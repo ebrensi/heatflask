@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "종목 불러오는 중…",
   "tab.query.sportsFailed": "이 지도의 종목을 불러오지 못했습니다",
   "tab.query.noSports": "아직 활동이 없습니다",
+  "tab.query.inRegion": "이 지도 영역의 활동만",
   "tab.activities.title": "표시된 활동",
   "tab.activities.clearSelection": "선택 해제",
   "tab.activities.renderSelected": "선택 항목 표시",

@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "Wczytywanie sportów…",
   "tab.query.sportsFailed": "Nie udało się wczytać sportów z tej mapy",
   "tab.query.noSports": "Brak aktywności",
+  "tab.query.inRegion": "Tylko aktywności w tym obszarze mapy",
   "tab.activities.title": "Wyświetlane aktywności",
   "tab.activities.clearSelection": "Wyczyść zaznaczenie",
   "tab.activities.renderSelected": "Wyświetl zaznaczone",

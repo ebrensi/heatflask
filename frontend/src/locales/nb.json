@@ -23,6 +23,7 @@
   "tab.query.loadingSports": "Laster idretter…",
   "tab.query.sportsFailed": "Kunne ikke laste idrettene på dette kartet",
   "tab.query.noSports": "Ingen aktiviteter ennå",
+  "tab.query.inRegion": "Bare aktiviteter i dette kartområdet",
   "tab.activities.title": "Viste aktiviteter",
   "tab.activities.clearSelection": "Fjern utvalg",
   "tab.activities.renderSelected": "Vis valgte",
