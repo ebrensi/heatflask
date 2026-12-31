@@ -6,6 +6,11 @@ so a minor or patch release never breaks a saved link. Versions between the
 sections below were tagged without release notes; each section covers
 everything since the one before it.
 
+## [1.9.2] — 2026-12-31
+
+### The app
+- The message that a new version is available now names the version and links to this changelog.
+
 ## [1.9.1] — 2026-12-30
 
 ### Under the hood
@@ -210,6 +215,7 @@ At the tag, the app was Flask with gevent and flask-sockets, Leaflet with the
 canvas dot layer, and PostgreSQL, Redis and MongoDB behind it. Work on a
 Parcel build for the frontend had started that March on a separate branch.
 
+[1.9.2]: https://github.com/ebrensi/heatflask/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/ebrensi/heatflask/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/ebrensi/heatflask/compare/v1.8.0...v1.9.0
 [1.8.3]: https://github.com/ebrensi/heatflask/compare/v1.8.2...v1.8.3

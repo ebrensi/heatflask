@@ -84,6 +84,10 @@ export const CAPTURE_DURATION_MAX = 30
 // Where the "contribute" links point
 export const SPONSOR_URL = "https://github.com/sponsors/ebrensi"
 
+// What changed in each version, newest first
+export const CHANGELOG_URL =
+  "https://github.com/ebrensi/heatflask/blob/main/CHANGELOG.md"
+
 // What Heatflask shows to whom, in more detail than a checkbox can
 export const PRIVACY_URL =
   "https://github.com/ebrensi/heatflask/blob/main/docs/PRIVACY.md"

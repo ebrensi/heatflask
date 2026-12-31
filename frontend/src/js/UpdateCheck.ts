@@ -22,7 +22,7 @@
  * cache.
  */
 
-import { FRONTEND_BUILD, URLS } from "./Env"
+import { CHANGELOG_URL, FRONTEND_BUILD, URLS } from "./Env"
 import { Dialog } from "./Dialog"
 import { t } from "./i18n"
 
@@ -59,10 +59,17 @@ async function check(parent: HTMLElement): Promise<void> {
     `update available: frontend ${FRONTEND_BUILD} -> ${running.frontend}` +
       ` (${running.app})`,
   )
+  // Without the "+g1d39764" part, which means nothing to a reader. A name and
+  // a number read the same in every language, so no catalog entry.
+  const version = running.app.split("+")[0]
   dialog = new Dialog(parent, {
     position: "top",
     title: t("update.available"),
     content: `
+      <p>
+        <a href="${CHANGELOG_URL}" target="_blank" rel="noopener" dir="ltr"
+          >Heatflask ${version}</a>
+      </p>
       <button type="button" class="btn btn-a btn-sm smooth update-reload">
         <i class="hf hf-loop2"></i> ${t("update.reload")}
       </button>`,
